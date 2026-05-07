@@ -1,0 +1,36 @@
+.favButton {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.favButton {
+    background: transparent !important;
+    border: none;
+    outline: none;
+    font-size: 26px;
+    transition: transform 0.15s ease;
+}
+
+.favButton:hover {
+    transform: scale(1.2);
+}
+
+.favButton:active {
+    transform: scale(0.9);
+}
+
+/* Bouton retirer */
+.removeFriendBtn {
+	color: #000;
+    background-color: #d36b6b;
+	border: none;
+	padding: 6px 10px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.removeFriendBtn:hover {
+	background: #FCE181;
+}

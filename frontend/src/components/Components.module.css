@@ -1,0 +1,599 @@
+/* Files are sorted alphabetically.
+Class definitions are sorted by order of appearance in the code
+of the first file they appear in.
+For example, coverImages appears in multiple file
+but is in Bookwidow.js for the first time. */
+
+/* MODULES */
+	.flexCenter {
+        display: flex;
+        align-items: center;
+	}
+
+	.flexColumn {
+        display: flex;
+        flex-direction: column;
+	}
+
+	.wholePlace {
+		height: 100%;
+		width: 100%;
+	}
+
+/* BOOKWINDOW */
+* {
+    box-sizing: border-box;
+}
+
+.hidingBackground {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 3;
+}
+
+/* =========================
+   DESKTOP DEFAULT
+========================= */
+
+	.bookWindow {
+		background: #f4f6ff;
+		border-radius: 18px;
+		box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+		position: fixed;
+		top: 56%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 60%;
+		height: 80%;
+		display: grid;
+		grid-template-columns: 35% 65%;
+		grid-template-rows: auto minmax(0, auto) 1fr;
+		grid-template-areas:
+			"header   header"
+			"image    infos"
+			"comments comments";
+		padding: 4%;
+		gap: 20px;
+		overflow: hidden;
+		z-index: 100;
+	}
+
+    /* HEADER */
+    .bookHeader {
+		composes: flexCenter;
+        grid-area: header;
+        position: static; /* plus de absolute — intégré dans la grille */
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .closeButton{
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 22px;
+	}
+
+    /* IMAGE */
+    .coverDiv {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .coverImagePopup {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        object-fit: cover;
+    }
+
+    /* INFOS */
+    .rightColumn {
+		composes: flexColumn;
+        grid-area: infos;
+        gap: 12px;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* IOS STYLE CARDS */
+    .bookInfos,
+    .synopsis {
+        background: rgba(255,255,255,0.75);
+        border-radius: 12px;
+        padding: 12px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    }
+
+    .bookInfos {
+        font-weight: 600;
+        color: #1f3a5f;
+        text-decoration: inherit;
+        cursor: pointer;
+    }
+
+    /* COMMENTS */
+    .comments {
+		composes: flexColumn;
+        grid-area: comments;
+        min-height: 0;
+        flex-shrink: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: rgba(255,255,255,0.75);
+        border-radius: 12px;
+        padding: 12px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    }
+
+    /* FORM */
+    .comments form {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        gap: 12px;
+    }
+
+    .commentBox {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        background: white;
+        resize: none;
+    }
+
+    .commentBox:focus {
+        outline: none;
+        border: 2px solid #FCE181;
+        border-radius: 8px;
+        resize: none;
+    }
+
+
+/* =========================
+   TABLETTE
+========================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .bookWindow {
+        width: 85%;
+        height: 75%;
+        gap: 16px;
+    }
+
+    .coverImagePopup {
+        max-height: 220px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .bookWindow {
+        width: 92%;
+        height: 85%;
+        padding: 3%;
+
+        grid-template-columns: 40% 60%;
+        grid-template-rows: auto minmax(0, auto) minmax(0, auto) 1fr;
+
+        grid-template-areas:
+            "header   header"
+            "image    infos"
+            "image    infos"
+            "comments comments";
+
+        gap: 10px;
+    }
+
+    .coverImagePopup {
+        max-height: 140px;
+    }
+
+    .rightColumn {
+        gap: 8px;
+        overflow-y: auto;
+    }
+
+    .bookInfos,
+    .synopsis {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .comments {
+        padding: 10px;
+        overflow-y: auto;
+    }
+}
+
+/* BOOKS */
+
+    .book {
+		composes: flexCenter;
+        width: 140px;
+        height: 200px;
+    
+        justify-content: center;
+    
+        background: #edeae5;
+        border-radius: 10px;
+    
+        cursor: pointer;
+    }
+
+    .booksWrapper {
+		composes: flexCenter;
+        gap: 15px;
+    }
+
+	.coverImage {
+		composes: wholePlace;
+		object-fit: cover;
+		border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+		transition: all 0.3s ease;
+	}
+
+	.coverImage:hover {
+		transform: translate(-10%, -10%) scale(1.03);
+		opacity: 0.7;
+	}
+
+	.category {
+        display: block;
+        width: 100%;
+    }
+
+    .bookList {
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        overflow-x: auto;
+    }
+
+    .navBtn {
+		composes: flexCenter;
+        background: #FCE181;
+        border: none;
+        border-radius: 10px;
+        padding: 20px 10px;
+        cursor: pointer;
+        justify-content: center;
+        height: 120px; 
+    }
+
+/* CATEGORIES */
+
+.categories {
+	flex: 1;
+	min-width: 0;
+}
+
+
+/* COMMENTS */
+
+	.commentsList {
+		composes: flexColumn;
+		list-style-type: none;
+        margin: 10px;
+	}
+
+/* CONNEXION */
+    .auth {
+		composes: flexCenter;
+        flex: 1;
+        justify-content: center;
+        width: 100%;
+        padding: clamp(20px, 5vh, 60px);
+    }
+
+    @media (min-width: 768px) {
+        .auth {
+            padding: 80px 20px;
+        }
+    }
+
+    .registerForm,
+    .connexionForm {
+		composes: flexColumn;
+        width: 100%;
+        max-width: 500px; /* au lieu de 800px */
+        background: #f3f1ee;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        gap: 20px;
+        padding: 30px;
+    }
+    
+    .connexionForm h1 {
+        margin: 0;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .connexionInput {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        transition: all 0.2s;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .connexionInput:focus {
+        border: 1px solid #FCE181;
+        box-shadow: 0 0 0 2px #FCE181;
+    }
+
+/* POP UP 2FA */
+.modalBox h2,
+.modalBox p {
+	margin: 0;
+}
+
+.modalOverlay {
+	composes: wholePlace;
+	background: rgba(0, 0, 0, 0.6);
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+}
+
+.modalBox {
+	composes: flexColumn;
+	background: #c1c8e4;
+	color: 000;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 320px;
+	padding: 30px;
+	border-radius: 16px;
+	box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+	gap: 15px;
+	z-index: 11;
+}
+
+.modalClose {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: transparent;
+	border: none;
+	color: white;
+	font-size: 18px;
+	cursor: pointer;
+}
+
+.modalInput {
+	padding: 10px;
+	border-radius: 8px;
+	border: none;
+	outline: none;
+	font-size: 16px;
+}
+
+.modalInput:focus {
+	box-shadow: 0 0 0 2px #FCE181;
+}
+
+.modalActions {
+	display: flex;
+	justify-content: center;
+}
+
+/* FRIEND WINDOW */
+.friendsSearch {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.friendName {
+	cursor: pointer;
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+.friendName:hover {
+	opacity: 0.7;
+}
+
+.friendsList {
+	composes: flexColumn;
+	gap: 10px;
+}
+
+.friendLeft {
+	composes: flexColumn;
+}
+
+.profileCard {
+	background: #edeae5;
+	border-radius: 12px;
+	padding: 20px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.friendsSidebar {
+	composes: profileCard;
+	flex: 1.2;
+	min-width: 260px;
+	max-width: 340px;
+	background: #edeae5;
+	border-radius: 12px;
+	padding: 16px;
+}
+
+.friendsTitle {
+	margin: 0 0 12px 0;
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.friendStatus {
+	font-size: 0.85rem;
+	opacity: 0.7;
+}
+
+.friendStatus.online {
+	color: green;
+}
+
+.friendStatus.offline {
+	color: #666;
+}
+
+.friendRow {
+	composes: flexCenter;
+	justify-content: space-between;
+	padding: 12px;
+	margin-bottom: 10px;
+	background: #c1c8e4;
+	border-radius: 10px;
+	backdrop-filter: blur(4px);
+}
+
+.friendsSearchResults {
+	composes: flexColumn;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.friendsSearchInput {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	outline: none;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.friendsSearchInput:focus {
+	outline: none;
+	border: 1px solid #FCE181;
+	box-shadow: 0 0 0 2px #FCE181;
+}
+
+/* REGISTER */
+
+    .registerForm form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .registerForm h1 {
+        margin: 0;
+        text-align: center;
+    }
+
+    .registerForm div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .registerForm label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    .registerInput {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        transition: all 0.2s;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .registerInput:focus {
+        border: 1px solid #FCE181;
+        box-shadow: 0 0 0 2px #FCE181;
+    }
+
+    .registerCheckbox {
+        accent-color: #FCE181;
+    }
+
+    .registerForm button {
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        background-color: #FCE181;
+        cursor: pointer;
+        width: 100%;
+        align-self: center;
+        font-weight: 500;
+    }
+
+	.registerError {
+	    list-style-type: disc;
+		color: red;
+		font-size: small;
+		margin-top: 10px;
+        padding-left: 20px;
+	}
+
+/* NOTIFICATIONS */
+    .notifContainer {
+		composes: flexColumn;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        gap: 10px;
+        z-index: 9999;
+    }
+    
+    .notif {
+        padding: 12px 16px;
+        border-radius: 10px;
+        color: white;
+        min-width: 200px;
+        animation: slideIn 0.3s ease;
+    }
+    
+    .notifSuccess {
+		composes: notif;
+        background: #4caf50;
+    }
+    
+    .notifError {
+		composes: notif;
+        background: #f44336;
+    }
+    
+    .notifInfo {
+		composes: notif;
+        background: #2196f3;
+    }
+    
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }

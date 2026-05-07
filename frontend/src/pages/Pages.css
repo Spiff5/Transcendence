@@ -1,0 +1,33 @@
+.trashButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.trashButton button {
+	background-color: #d36b6b;
+	border: none;
+    border-radius: 8px;
+	cursor: pointer;
+	font-size: 18px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+}
+
+.trashButton button:hover {
+    background-color: #fce181;
+}
+
+.logoutBtn {
+	padding: 10px 14px;
+	border: none;
+	border-radius: 8px;
+    background-color: #d36b6b;
+	color: #000;
+	cursor: pointer;
+}
+
+.logoutBtn:hover {
+	opacity: 0.9;
+    background-color: #FCE181;
+}

@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/platform-express": "^11.1.19",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.8",
+    "multer": "^2.1.1",
+    "nestjs": "^0.0.1",
+    "nodemailer": "^8.0.6",
+    "pdfjs-dist": "3.11.174",
+    "pg": "^8.19.0",
+    "react-pdf": "^7.7.3",
+    "tree-sitter-cli": "^0.26.7"
+  },
+  "devDependencies": {
+    "@types/multer": "^2.1.0"
+  }
+}

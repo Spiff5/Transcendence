@@ -1,0 +1,351 @@
+/* MODULES */
+	.flexCenter {
+        display: flex;
+        align-items: center;
+	}
+
+	.chatPosition {
+		position: fixed;
+		right: 30px;
+        bottom: 40px;
+	}
+	
+	.customList {
+		list-style-type: none;
+		padding: 0;
+		overflow-y: scroll;
+		max-height: 300px;
+	}
+
+	.clickable {
+		cursor: pointer; 
+	}
+
+/* CHAT */
+	.chatAvatar {
+		border-radius: 50px;
+		height: 40px;
+		overflow: hidden;
+		width: 40px;
+        object-fit: cover;
+	}
+
+	.friendsArea {
+		padding: 10px;
+	}
+
+    .friendsListItem {
+		composes: flexCenter;
+		composes: clickable;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 8px;
+        margin-bottom: 4px;
+        transition: background 0.2s;
+    }
+    
+    .friendsListItem:hover {
+        background: #c1c8e4;
+    }
+
+	.meSpeaking {
+		text-align: right;
+	}
+
+    .meSpeaking .oneMessage {
+        background: #c1c8e4;
+        text-align: right;
+    }
+
+	.oneMessage {
+		margin: 4px 0;
+        padding: 8px 12px;
+        border-radius: 10px;
+        display: inline-block;
+        max-width: 200px;
+        font-size: 13px;
+        word-break: break-word; /* retour a la ligne */
+        line-height: 1.4;
+        background-color: #EDEAE5;
+	}
+
+	.convHistoric {
+		composes: customList;
+		max-width: 300px;
+		white-space: pre-line;
+		word-wrap: break-word;
+		display: flex;
+		flex-direction: column-reverse;
+        margin-bottom: 8px;
+	}
+
+    .convHistoric li {
+        margin-bottom: 10px;
+    }
+
+	.formContainer {
+		max-width: 300px;
+		padding: 10px;
+	}
+
+	.chatPopup {
+		composes: chatPosition;
+        width: 420px;
+        max-height: 80vh;
+        border-radius: 12px;
+		border: 3px solid #f1f1f1;
+		background-color: white;
+        padding: 12px;
+		z-index: 9;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+	}
+
+	.chatPopup textarea {
+		width: 100%;
+		margin: 5px 0 22px 0;
+		border: 1px solid transparent;
+        border-radius: 8px;
+		background: #f1f1f1;
+		resize: none;
+        padding: 8px;
+		min-height: 50px;
+	}
+    
+    .chatPopup textarea:focus {
+        outline: none;
+        border: 1px solid #FCE181;
+        box-shadow: 0 0 0 2px #FCE181;
+    }
+	
+	.chatPopupMain {
+		display: flex;
+		gap: 50px;
+	}
+
+	@media (max-width: 768px) {
+		.chatPopup {
+		width: calc(100% - 20px);
+		overflow: auto;
+		right: 10px;
+		left: 10px;
+		bottom: 10px;
+		padding: 12px;
+		box-sizing: border-box;
+		}
+	}
+
+	.convHeader {
+		composes: flexCenter;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 10px;
+	}
+
+	.chatButton {
+		composes: chatPosition;
+		composes: clickable;
+		background-color: #555;
+		color: white;
+		padding: 18px 24px;
+		border: none;
+		opacity: 0.8;
+		width: 200px;
+        height: 50px;
+	}
+
+/* FOOTER */
+	.footer {
+		composes: flexCenter;
+		background: #edeae5;
+		text-align: center;
+		padding: 5px;
+		justify-content: center;
+		gap: 2%;
+	}
+
+/* HEADER */
+    .header {
+		composes: flexCenter;
+        background: #edeae5;
+        justify-content: space-between;
+        padding: 10px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+    .roundedImage {
+		composes: clickable;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .roundedImage:hover {
+        background: #c1c8e4;
+    }
+
+	.notifIcon {
+		composes: clickable;
+		position: relative;
+		font-size: 20px;
+		margin-left: 10px;
+	}
+
+	.notifBadge {
+	  position: absolute;
+	  top: -6px;
+	  right: -10px;
+	  background-color: red;
+	  color: white;
+	  font-size: 12px;
+	  padding: 2px 6px;
+	  border-radius: 50%;
+	}
+
+	.headerCenter {
+		composes: flexCenter;
+        gap: 150px;
+	    flex-wrap: wrap;
+        justify-content: center;
+		flex: 1;
+	}
+
+	.headerRight {
+		composes: flexCenter;
+		justify-content: flex-end;
+	}
+
+    .headerRight p {
+		cursor: pointer;
+		padding: 10px 16px;
+		border-radius: 10px;
+		transition: 0.2s ease;
+	}
+
+	.headerRight p:hover {
+		background-color: #c1c8e4;
+    }
+
+	.headerCenter p {
+		cursor: pointer;
+		margin: 0;
+        font-size: 18px;
+		padding: 10px 16px;
+		border-radius: 10px;
+		transition: 0.2s ease;
+	}
+
+	.headerCenter p:hover {
+        background-color: #c1c8e4;
+	}
+
+	.headerLeft h1 {
+		margin: 0;
+	}
+
+    @media (max-width: 768px) {
+
+        .header {
+			composes: flexCenter;
+            justify-content: space-between;
+            padding: 10px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+    
+        /* BURGER à gauche */
+        .burger {
+			composes: clickable;
+            display: block !important;
+            font-size: 28px;
+            order: -1;
+        }
+    
+        /* LOGO au centre */
+        .headerLeft {
+			composes: flexCenter;
+            order: 2;
+            flex: 1;
+            justify-content: center;
+        }
+    
+        .headerLeft h1 {
+            display: block;
+            font-size: 18px;
+            margin: 0;
+        }
+    
+        /* AVATAR à droite */
+        .headerRight {
+			composes: flexCenter !important;
+            order: 3;
+        }
+    
+        /* cache seulement le menu desktop */
+        .headerCenter {
+            display: none !important;
+        }
+    }
+
+    .burger {
+		composes: clickable;
+        display: none;
+        font-size: 28px;
+        user-select: none;
+    }
+
+    .mobileMenu {
+		composes: flexCenter;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 100%;
+        background: #edeae5;
+        flex-direction: column;
+        padding: 10px 0;
+        gap: 10px;
+        z-index: 99;
+    }
+
+	.profileAvatarWrapper {
+		composes: clickable;
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.profileNotificationBadge {
+		composes: flexCenter;
+		position: absolute;
+		top: 10px;
+		right: -6px;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border-radius: 999px;
+		background-color: red;
+		color: white;
+		font-size: 11px;
+		font-weight: bold;
+		justify-content: center;
+	}
+
+/* LAYOUT */
+	.appLayout {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		min-height: 100vh;
+	}

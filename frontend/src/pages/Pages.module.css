@@ -1,0 +1,726 @@
+/* Files are sorted alphabetically.
+Class definitions are sorted by order of appearance in the code
+of the first file they appear in.*/
+
+/* AUTHENTIFICATION */
+.authentification {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 30px;
+
+    padding: 20px;
+    
+    box-sizing: border-box;
+}
+
+/* DISCOVER */
+.bookCard {
+    margin: 0 auto;
+	text-align: center;
+	width: 100%;
+	max-width: 600px;
+    max-height: 450px;
+	position: relative;
+	background: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 20px;
+	padding: 50px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+	transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.bookCard:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bookCard h2 {
+    font-size: 1.3rem;
+    margin: 0 0 5px 0;
+} 
+
+.bookCard img {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    background-color: none;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 15px;
+}
+
+/* TABLETTE */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .bookCard {
+        max-width: 450px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .profileLayout {
+      flex-direction: column;
+    }
+
+    .bookCard {
+        max-width: 350px;
+    }
+
+	.bookCard img {
+		width: 100%;
+		max-width: 200px !important;
+		height: auto;
+	}
+}
+
+.toolTip {
+	position: absolute;
+	top: 50%;
+	left: 105%;
+	transform: translateY(-50%);
+	width: 220px;
+	background: #EDEAE5;
+	color: #000;
+	padding: 15px;
+	border-radius: 10px;
+	font-size: 0.9rem;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	text-align: left;
+	z-index: 10;
+}
+
+.toolTip,
+.toolTip * {
+	color: #000 !important;
+}
+
+.buttonDiscover {
+	display: flex;
+    flex-direction: row;
+    align-items: center;
+	gap: 40px;
+	justify-content: center;
+    width: 100%;
+}
+
+.passButton, .addButton {
+	padding: 15px 24px;
+    min-width: 180px;
+	border-radius: 8px;
+	cursor: pointer;
+    text-align: center;
+    flex: 0 0 auto;
+}
+
+.discover {
+	display: flex;
+    overflow: hidden;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 35px;
+    min-height: 80vh;
+    text-align: center;
+}
+
+.discover h1 {
+    margin-bottom: 10px;
+}
+
+/* HOME */
+.homePage {
+	min-height: 70vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	gap: 20px;
+}
+
+.homeResearch {
+	width: 100%;
+	max-width: 500px;
+	display: flex;
+	gap: 20px;
+}
+
+.searchBar {
+	width: 100%;
+	padding: 12px;
+	font-size: 1rem;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+}
+
+.searchBar:focus {
+	outline: none;
+	border: 1px solid #FCE181;
+	box-shadow: 0 0 0 2px #FCE181;
+}
+
+.buttons {
+	display: flex;
+	gap: 16px;
+	fontSize: 0.95rem;
+}
+
+/* PROFILE */
+.profileLayout {
+	display: flex;
+	gap: 20px;
+	padding: 24px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .profileLayout {
+      flex-direction: column;
+    }
+    .passButton, .addButton {
+        min-width: 100px;
+    }
+    .toolTip {
+        display: none !important;
+    }
+}
+
+.profileMain {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.profileContainer {
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.profileCard {
+	background: #edeae5;
+	border-radius: 12px;
+	padding: 20px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profileInfo {
+	margin: 16px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.coverInProfile {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+.editBtn {
+	margin-top: 10px;
+	padding: 10px 14px;
+	border: none;
+	border-radius: 8px;
+	color: white;
+	cursor: pointer;
+}
+
+.booksList {
+	margin-top: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.bookItem {
+	padding: 10px;
+	background: #c1c8e4;
+	border-radius: 8px;
+	border: 1px solid #c1c8e4;
+    margin-bottom: 20px;
+}
+
+.bookContent {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.bookInfos {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bookRow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.bookRow .bookItem {
+	flex: 1;
+}
+
+.bookStatus {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.bookHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bookActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.profileHeaderRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.searchBtn {
+	padding: 10px 14px;
+	border: none;
+	border-radius: 8px;
+	background: #2563eb;
+	color: white;
+	cursor: pointer;
+}
+
+.profileActions {
+	margin-top: 20px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* RESEARCH  */
+
+.research {
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f5f5;
+
+    padding: 30px;
+    padding-top: 50px;
+}
+
+.researchLayout {
+	display: grid;
+	grid-template-columns: 250px 1fr;
+	gap: 30px;
+    align-items: start;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.booksWrapper {
+	display: flex;
+	align-items: center; /* centre verticalement */
+	gap: 15px;
+}
+
+.checkboxItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.checkboxItem:hover {
+    background: #c1c8e4;
+}
+
+.checkboxItem input {
+    accent-color: #FCE181;
+    cursor: pointer;
+}
+
+.checkboxItem label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.filters {
+    position: sticky;
+	top: 150px;
+    width: 200px;
+    flex-shrink: 0;
+    padding: 16px;
+    background: #edeae5;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+
+.inputResearch {
+    width: 100%;
+    padding: 12px 14px;
+
+    font-size: 14px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    transition: all 0.2s ease;
+}
+
+.inputResearch:focus {
+	outline: none;
+	border: 1px solid #FCE181;
+	box-shadow: 0 0 0 2px #FCE181;
+}
+
+.filterCheckbox {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    max-height: none;
+    overflow: visible;
+}
+
+.filterCheckbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 8px;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.filterCheckbox label:hover {
+    background: #c1c8e4;
+}
+
+/* CHECKBOX INPUT */
+.filterCheckbox input {
+    accent-color: #FCE181;
+}
+
+@media (max-width: 900px) {
+	.researchLayout {
+		grid-template-columns: 1fr;
+        padding: 0 50px;
+	}
+
+	.filters {
+        position: static;
+		top: unset;
+		width: 100%;
+	}
+
+    .filterCheckbox {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 8px;
+
+		max-height: 120px;
+		overflow-y: auto;
+	}
+
+	.bookList {
+		grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	}
+}
+
+@media (max-width: 768px) {
+    .bookList {
+		overflow-x: auto;
+		scroll-behavior: smooth;
+	}
+    .research {
+        flex-direction: column;
+        padding: 15px;
+        padding-top: 50px;
+    }
+
+
+    .book {
+		width: 100px;
+		height: 150px;
+	}
+
+	.navBtn {
+		padding: 10px 6px;
+		height: 80px;
+	}
+    .filters {
+        max-width: 100%;
+        padding: 12px;
+    }
+
+    .inputResearch {
+        font-size: 13px;
+    }
+
+    .filterCheckbox {
+        max-height: 180px;
+    }
+}
+
+/* EDIT */
+
+.uploadContainer {
+	display: flex;
+	flex-direction: row;
+	gap: 8px;
+}
+
+.editLayout {
+	margin: 0 auto;
+	display: flex;
+	gap: 30px;
+	padding: 40px;
+    max-width: 1300px;
+    align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+    .editLayout {
+      flex-direction: column;
+      padding: 20px;
+	  min-width: 0;
+    }
+
+	.editEntries {
+		min-width: 0 !important;
+		width: 100%;
+	}
+
+	.currentProfile {
+		max-width: 100%;
+		width: 100%;
+	}
+
+	.horizontal {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.avatar-item {
+		width: 70px;
+		height: 70px;
+	}
+}
+
+.editEntries {
+	flex: 3;
+    display: flex;
+	flex-direction: column;
+	gap: 8px;
+	background: #edeae5;
+	border-radius: 12px;
+	padding: 24px;
+    min-width: 600px;
+}
+
+.editInput {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #ccc;
+    transition: all 0.2s;
+	border-radius: 8px;
+	outline: none;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.editInput:focus {
+    border: 1px solid #FCE181;
+    box-shadow: 0 0 0 2px #FCE181;
+}
+
+.save-btn {
+	margin-top: 10px;
+	padding: 10px 14px;
+	border: none;
+	border-radius: 8px;
+	background-color: #99D98C;
+	color: #000000;
+	cursor: pointer;
+}
+
+.horizontal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-items: center;
+}
+
+.avatarItem {
+    cursor: pointer;
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.avatarItem:hover {
+    background: #c1c8e4;
+}
+
+.currentProfile {
+	flex: 1;
+	min-width: 40px;
+	max-width: 340px;
+	background: #edeae5;
+	border-radius: 12px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.roundedImage {
+	cursor: pointer;
+	width: 70px;
+	height: 70px;
+	border-radius: 50%;
+	object-fit: cover;
+	display: block;
+}
+
+.roundedImage:hover {
+background: #9FEDD7;
+}
+
+.editActions {
+	margin-top: 20px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.subtitle {
+	color: #000;
+	font-weight: bold;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.legendTx {
+	color: #5f6366;
+
+}
+
+.editError {
+	    list-style-type: disc;
+		color: rgb(198, 53, 53);
+		font-size: medium;
+	}
+
+
+/* Bibliothèque */
+.booksGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 16px;
+	margin-top: 10px;
+}
+
+.bookCardContent {
+	overflow: hidden;
+}
+
+.bookTitle {
+	font-size: 14px;
+	font-weight: bold;
+	margin-bottom: 5px;
+}
+
+.bookAuthor {
+	font-size: 12px;
+	opacity: 0.8;
+}
+
+.bookStatus {
+	font-size: 12px;
+	margin-top: 5px;
+}
+
+.bookActions {
+	display: flex;
+	gap: 6px;
+}
+
+.bookActions button {
+	flex: 1;
+	font-size: 11px;
+	padding: 4px;
+	border-radius: 6px;
+}
+
+/* TOS */
+.tos {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.tosCard {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #EDEAE5;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    line-height: 1.6;
+}
+  
+/* Privacy */
+.privacy {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.privacyCard {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #EDEAE5;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    line-height: 1.6;
+}
